@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Inter", "Inter Fallback";
+  --font-serif: "Fraunces", "Fraunces Fallback";
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-forest: var(--forest);
+  --color-forest-foreground: var(--forest-foreground);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  :root {
+    /* ListSmarter Brand Colors - Official Brand Kit */
+    /* Primary: Dark Maroon */
+    --primary: #a86911;
+    --primary-foreground: #FFFFFF;
+
+    /* Secondary: Golden Amber */
+    --secondary: #F0B45A;
+    --secondary-foreground: #a86911;
+
+    /* Backgrounds - Warm Cream */
+    --background: #FAF6EF;
+    --foreground: #1F1D1B;
+
+    /* Cards & Surfaces */
+    --card: #FFFFFF;
+    --card-foreground: #1F1D1B;
+
+    /* Muted elements */
+    --muted: #F2EADB;
+    --muted-foreground: #6B6359;
+
+    /* Accents - Light Golden */
+    --accent: #FBE8C5;
+    --accent-foreground: #a86911;
+
+    /* Borders & Inputs */
+    --border: #E8E0D3;
+    --input: #E8E0D3;
+    --ring: #a86911;
+
+    /* Destructive */
+    --destructive: #a86911;
+    --destructive-foreground: #FFFFFF;
+
+    /* Forest Green - for cards and accents */
+    --forest: #2C4A3E;
+    --forest-foreground: #FFFFFF;
+
+    /* Chart colors */
+    --chart-1: #a86911;
+    --chart-2: #F0B45A;
+    --chart-3: #FBE8C5;
+    --chart-4: #2C4A3E;
+    --chart-5: #E8E0D3;
+
+    /* Sidebar */
+    --sidebar: #FAF6EF;
+    --sidebar-foreground: #1F1D1B;
+    --sidebar-primary: #a86911;
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: #FBE8C5;
+    --sidebar-accent-foreground: #a86911;
+    --sidebar-border: #E8E0D3;
+    --sidebar-ring: #a86911;
+
+    --radius: 0.625rem;
+  }
+
+  .dark {
+    /* Dark mode - Based on brand colors */
+    --background: #1A1612;
+    --foreground: #FAF6EF;
+
+    --card: #2A2218;
+    --card-foreground: #FAF6EF;
+
+    --muted: #1A1612;
+    --muted-foreground: #E8E0D3;
+
+    --accent: #3A3020;
+    --accent-foreground: #FAF6EF;
+
+    --border: #3A3020;
+    --input: #3A3020;
+
+    /* Primary: Golden Amber in dark mode */
+    --primary: #F0B45A;
+    --primary-foreground: #1A1612;
+
+    --secondary: #4A3D28;
+    --secondary-foreground: #FAF6EF;
+
+    --destructive: #EF4444;
+    --destructive-foreground: #FFFFFF;
+
+    /* Sidebar dark */
+    --sidebar: #1A1612;
+    --sidebar-foreground: #FAF6EF;
+    --sidebar-primary: #F0B45A;
+    --sidebar-primary-foreground: #1A1612;
+    --sidebar-accent: #3A3020;
+    --sidebar-accent-foreground: #FAF6EF;
+    --sidebar-border: #3A3020;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Custom utility classes */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+}

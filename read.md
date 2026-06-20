@@ -1,1 +1,0 @@
-vercel landing page
