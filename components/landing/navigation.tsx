@@ -4,7 +4,7 @@ import * as React from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { motion } from "framer-motion"
-import { Menu, X, ChevronDown, Play, BookOpen, Video, Sparkles } from "lucide-react"
+import { Menu, X, ChevronDown, Play, BookOpen, Video, Sparkles, ExternalLink } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
@@ -122,6 +122,12 @@ export function Navigation() {
 
           {/* Desktop Actions */}
           <div className="hidden md:flex md:items-center md:gap-2">
+            <Button asChild variant="outline" className="rounded-full">
+              <a href="https://web.listsmarter.app" target="_blank" rel="noopener noreferrer">
+                Open Web App
+                <ExternalLink className="h-4 w-4" />
+              </a>
+            </Button>
             <Button asChild className="rounded-full">
               <Link href="#download">Download</Link>
             </Button>
@@ -182,7 +188,18 @@ export function Navigation() {
                   {link.label}
                 </Link>
               ))}
-              <div className="px-4 pt-2">
+              <div className="flex flex-col gap-2 px-4 pt-2">
+                <Button asChild variant="outline" className="w-full rounded-full">
+                  <a
+                    href="https://web.listsmarter.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    Open Web App
+                    <ExternalLink className="h-4 w-4" />
+                  </a>
+                </Button>
                 <Button asChild className="w-full rounded-full">
                   <Link href="#download">Download</Link>
                 </Button>
